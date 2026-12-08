@@ -5,6 +5,13 @@ server:
     include-binding-errors: never
 
 spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 6
+      minimum-idle: 1
+      max-lifetime: 240000
+      keepalive-time: 60000
+      connection-timeout: 20000
   jpa:
     show-sql: false
     properties:
