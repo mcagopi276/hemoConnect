@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "HemoConnect API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete Postman collection for HemoConnect Smart Blood Donation Network"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Login (Admin Demo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@hemoconnect.demo\",\n  \"password\": \"HemoDemo@2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Auth - Login (Verified Hospital Demo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"hospital.sahyadri@hemoconnect.demo\",\n  \"password\": \"HemoDemo@2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Auth - Login (Donor Demo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav.donor@hemoconnect.demo\",\n  \"password\": \"HemoDemo@2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Donor - Get Profile & QR",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/donors/me/qr"
+      }
+    },
+    {
+      "name": "5. Hospital - Search Compatible Donors",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/donors/search?bloodGroup=A_POS&componentType=PRBC&lat=18.5167&lng=73.8415&radiusKm=25"
+      }
+    },
+    {
+      "name": "6. Hospital - Create Emergency Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bloodGroup\": \"O_NEG\",\n  \"componentType\": \"PRBC\",\n  \"unitsRequired\": 2,\n  \"urgencyLevel\": \"CRITICAL\",\n  \"searchRadiusKm\": 10,\n  \"patientReferenceCode\": \"SYN-CASE-9010\",\n  \"clinicalIndication\": \"Emergency surgery\",\n  \"requiredBy\": \"2026-12-10T18:00:00\"\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Hospital - Add Inventory Batch (Quarantine)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/inventory",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"batchNumber\": \"BCH-PM-2026-01\",\n  \"bagCode\": \"BAG-PM-0001\",\n  \"bloodGroup\": \"O_POS\",\n  \"componentType\": \"PRBC\",\n  \"unitsInitial\": 3,\n  \"volumeMl\": 350,\n  \"collectionDate\": \"2026-12-01\",\n  \"expiryDate\": \"2027-01-12\",\n  \"storageTemperatureC\": 4.0,\n  \"storageUnitCode\": \"REF-A1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8. AI - Chatbot Message (EN/HI/MR)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/ai/chatbot/message",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Why are red cells, plasma, and platelets matched differently?\",\n  \"language\": \"en\"\n}"
+        }
+      }
+    },
+    {
+      "name": "9. AI - Stock Demand Forecast",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/ai/predictions/forecast",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bloodGroup\": \"O_NEG\",\n  \"componentType\": \"PRBC\",\n  \"horizonDays\": 7\n}"
+        }
+      }
+    },
+    {
+      "name": "10. Admin - Analytics Overview",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/analytics/overview"
+      }
+    }
+  ]
+}

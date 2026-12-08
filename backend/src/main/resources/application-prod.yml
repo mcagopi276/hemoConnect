@@ -1,0 +1,12 @@
+spring:
+  jpa:
+    show-sql: false
+
+app:
+  seed:
+    enabled: false
+
+logging:
+  level:
+    com.hemoconnect: INFO
+    org.springframework.security: WARN

@@ -1,0 +1,82 @@
+[
+  {
+    "code": "KB-ELIG-001",
+    "keywords": ["eligible", "eligibility", "who can donate", "who can generally donate", "can generally donate", "donate blood", "age", "weight", "पात्र", "पात्रता", "वजन", "उम्र", "वय"],
+    "en": {
+      "question": "Who can generally donate blood?",
+      "answer": "In general voluntary donation guidelines, healthy adults aged 18–65 weighing at least 45–50 kg (depending on national blood-bank criteria) with normal hemoglobin levels may be considered. HemoConnect applies initial prototype filters only; final medical eligibility is always determined by a qualified blood-bank medical officer during on-site screening."
+    },
+    "hi": {
+      "question": "रक्तदान कौन कर सकता है?",
+      "answer": "सामान्य स्वैच्छिक रक्तदान दिशानिर्देशों के अनुसार, 18 से 65 वर्ष के स्वस्थ वयस्क जिनका वजन कम से कम 45–50 किलोग्राम और हीमोग्लोबिन सामान्य हो, रक्तदान के लिए विचार किए जा सकते हैं। HemoConnect केवल प्रारंभिक फ़िल्टर लागू करता है; अंतिम चिकित्सीय पात्रता रक्त-बैंक के योग्य डॉक्टर द्वारा जांच के बाद तय की जाती है।"
+    },
+    "mr": {
+      "question": "रक्तदान कोण करू शकते?",
+      "answer": "सामान्य ऐच्छिक रक्तदान मार्गदर्शक तत्त्वांनुसार १८ ते ६५ वयोगटातील निरोगी व्यक्ती, ज्यांचे वजन किमान ४५–५० किलो आणि हिमोग्लोबिन सामान्य आहे, रक्तदानासाठी पात्र ठरू शकतात. HemoConnect फक्त प्राथमिक फिल्टर वापरते; अंतिम वैद्यकीय पात्रता रक्तपेढीतील तज्ज्ञ वैद्यकीय अधिकारी तपासणीनंतर ठरवतात."
+    }
+  },
+  {
+    "code": "KB-ELIG-002",
+    "keywords": ["gap", "days", "90", "how often", "wait", "interval", "अंतर", "कितने दिन", "९०", "किती दिवस"],
+    "en": {
+      "question": "How many days should I wait between blood donations?",
+      "answer": "HemoConnect uses a configurable 90-day (3-month) prototype gap as an initial scheduling filter for whole blood donations. Depending on the component (such as platelets vs whole blood) and local regulations, qualified blood-bank clinicians decide the exact safe interval for each donor."
+    },
+    "hi": {
+      "question": "दो रक्तदान के बीच कितने दिन का अंतर होना चाहिए?",
+      "answer": "HemoConnect संपूर्ण रक्तदान के लिए प्रारंभिक शेड्यूलिंग फ़िल्टर के रूप में 90 दिनों (3 महीने) के अंतर का उपयोग करता है। रक्त घटक (जैसे प्लेटलेट्स या संपूर्ण रक्त) और स्थानीय दिशानिर्देशों के अनुसार अंतिम सुरक्षित अंतराल रक्त-बैंक चिकित्सक तय करते हैं।"
+    },
+    "mr": {
+      "question": "दोन रक्तदानांमध्ये किती दिवसांचे अंतर असावे?",
+      "answer": "HemoConnect संपूर्ण रक्तदानासाठी प्राथमिक वेळापत्रक फिल्टर म्हणून ९० दिवसांचे (३ महिने) अंतर वापरते. रक्त घटक (उदा. प्लेटलेट्स किंवा संपूर्ण रक्त) आणि नियमांनुसार अंतिम सुरक्षित कालावधी रक्तपेढीतील डॉक्टर निश्चित करतात."
+    }
+  },
+  {
+    "code": "KB-COMP-003",
+    "keywords": ["component", "prbc", "plasma", "platelets", "compatible", "compatibility", "घटक", "प्लाज्मा", "प्लेटलेट्स", "अनुकूलता"],
+    "en": {
+      "question": "Why are red cells, plasma, and platelets matched differently?",
+      "answer": "Red blood cells (PRBC) carry A/B/Rh antigens so O- is the universal RBC donor, whereas Fresh Frozen Plasma carries antibodies so AB is the universal plasma donor. Platelets follow ABO-identical preference with plasma compatibility review. HemoConnect enforces separate, clinically validated compatibility matrices per component."
+    },
+    "hi": {
+      "question": "लाल रक्त कोशिकाएं, प्लाज्मा और प्लेटलेट्स की अनुकूलता अलग क्यों होती है?",
+      "answer": "PRBC (लाल कोशिकाएं) में एंटीजन होते हैं इसलिए O- सार्वभौमिक RBC दाता है, जबकि प्लाज्मा में एंटीबॉडी होते हैं इसलिए AB सार्वभौमिक प्लाज्मा दाता है। प्लेटलेट्स में समान ABO समूह को प्राथमिकता दी जाती है। HemoConnect प्रत्येक घटक के लिए अलग-अलग मान्य नियम लागू करता है।"
+    },
+    "mr": {
+      "question": "लाल रक्तपेशी, प्लाझ्मा आणि प्लेटलेट्सची सुसंगतता वेगळी का असते?",
+      "answer": "PRBC मध्ये अँटीजेन्स असतात म्हणून O- हा सार्वत्रिक RBC दाता असतो, तर प्लाझ्मामध्ये अँटीबॉडीज असतात म्हणून AB हा सार्वत्रिक प्लाझ्मा दाता असतो. प्लेटलेट्ससाठी समान ABO गटाला प्राधान्य दिले जाते. HemoConnect प्रत्येक घटकासाठी स्वतंत्र प्रमाणित नियम वापरते."
+    }
+  },
+  {
+    "code": "KB-PROC-004",
+    "keywords": ["process", "before", "after", "pre and post", "pre-donation", "post-donation", "donation care", "precautions", "prepare", "food", "water", "appointment", "qr", "प्रक्रिया", "सावधानी", "अपॉइंटमेंट", "प्रक्रिया"],
+    "en": {
+      "question": "What should I do before and after donating blood?",
+      "answer": "Before donation: sleep well, eat a light non-fatty meal, hydrate well, and carry your HemoConnect QR Donor ID and government ID. After donation: rest 10–15 minutes at the blood bank, drink fluids, avoid heavy lifting for 24 hours, and report any dizziness to staff immediately."
+    },
+    "hi": {
+      "question": "रक्तदान से पहले और बाद में क्या सावधानियां रखें?",
+      "answer": "रक्तदान से पहले पर्याप्त नींद लें, हल्का भोजन करें, पानी पिएं और अपना HemoConnect QR डोनर आईडी व पहचान पत्र साथ रखें। रक्तदान के बाद 10–15 मिनट आराम करें, तरल पदार्थ लें और 24 घंटे भारी व्यायाम से बचें।"
+    },
+    "mr": {
+      "question": "रक्तदानापूर्वी आणि नंतर कोणती काळजी घ्यावी?",
+      "answer": "रक्तदानापूर्वी पुरेशी झोप घ्या, हलके अन्न खा, भरपूर पाणी प्या आणि तुमचा HemoConnect QR डोनर आयडी व ओळखपत्र सोबत ठेवा. रक्तदानानंतर १०–१५ मिनिटे विश्रांती घ्या, द्रवपदार्थ घ्या आणि २४ तास जड काम टाळा."
+    }
+  },
+  {
+    "code": "KB-PRIV-005",
+    "keywords": ["privacy", "location", "map", "phone", "certificate", "verify", "गोपनीयता", "लोकेशन", "प्रमाणपत्र", "गोपनीयता"],
+    "en": {
+      "question": "How does HemoConnect protect my location and issue certificates?",
+      "answer": "Public and map views only display approximate (~1.1 km rounded) coordinates. Your phone number and name are disclosed to a hospital only when you explicitly accept a blood request match. Once a hospital marks your donation as cleared, a SHA-256 QR-verifiable digital certificate and reward points are issued automatically."
+    },
+    "hi": {
+      "question": "HemoConnect मेरी लोकेशन की सुरक्षा और प्रमाणपत्र कैसे जारी करता है?",
+      "answer": "मैप पर केवल अनुमानित (~1.1 किमी) लोकेशन दिखाई जाती है। आपका फोन नंबर अस्पताल को तभी दिखता है जब आप किसी अनुरोध को स्वीकार करते हैं। रक्तदान क्लियर होने पर QR कोड वाला डिजिटल प्रमाणपत्र और रिवॉर्ड पॉइंट्स अपने आप जारी होते हैं।"
+    },
+    "mr": {
+      "question": "HemoConnect माझे लोकेशन कसे सुरक्षित ठेवते आणि प्रमाणपत्र कसे मिळते?",
+      "answer": "नकाशावर फक्त अंदाजे (~१.१ किमी) लोकेशन दाखवले जाते. तुम्ही विनंती स्वीकारल्यावरच तुमचा संपर्क क्रमांक रुग्णालयाला दिसतो. रक्तदान तपासणी पूर्ण झाल्यावर QR कोड असलेले डिजिटल प्रमाणपत्र आणि रिवॉर्ड पॉइंट्स आपोआप दिले जातात."
+    }
+  }
+]
