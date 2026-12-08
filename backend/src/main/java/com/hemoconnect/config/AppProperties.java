@@ -13,6 +13,7 @@ public class AppProperties {
     private final Matching matching = new Matching();
     private final RateLimit rateLimit = new RateLimit();
     private final Seed seed = new Seed();
+    private final BootstrapAdmin bootstrapAdmin = new BootstrapAdmin();
     private final Ai ai = new Ai();
 
     public Jwt getJwt() { return jwt; }
@@ -21,6 +22,7 @@ public class AppProperties {
     public Matching getMatching() { return matching; }
     public RateLimit getRateLimit() { return rateLimit; }
     public Seed getSeed() { return seed; }
+    public BootstrapAdmin getBootstrapAdmin() { return bootstrapAdmin; }
     public Ai getAi() { return ai; }
 
     public static class Jwt {
@@ -77,12 +79,31 @@ public class AppProperties {
 
     public static class Seed {
         private boolean enabled = true;
-        private String demoPassword = "HemoDemo@2026";
+        private String demoPassword = "";
 
         public boolean isEnabled() { return enabled; }
         public void setEnabled(boolean enabled) { this.enabled = enabled; }
         public String getDemoPassword() { return demoPassword; }
         public void setDemoPassword(String demoPassword) { this.demoPassword = demoPassword; }
+    }
+
+    public static class BootstrapAdmin {
+        private boolean enabled = false;
+        private String email = "";
+        private String password = "";
+        private String fullName = "HemoConnect System Admin";
+        private String phone = "";
+
+        public boolean isEnabled() { return enabled; }
+        public void setEnabled(boolean enabled) { this.enabled = enabled; }
+        public String getEmail() { return email; }
+        public void setEmail(String email) { this.email = email; }
+        public String getPassword() { return password; }
+        public void setPassword(String password) { this.password = password; }
+        public String getFullName() { return fullName; }
+        public void setFullName(String fullName) { this.fullName = fullName; }
+        public String getPhone() { return phone; }
+        public void setPhone(String phone) { this.phone = phone; }
     }
 
     public static class Ai {

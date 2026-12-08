@@ -7,6 +7,9 @@ import { useAuth } from '../../context/AuthContext';
 import { ErrorBanner } from '../../components/common/UiComponents';
 import { extractApiError } from '../../utils/formatters';
 
+const SHOW_DEMO_LOGIN = import.meta.env.DEV && import.meta.env.VITE_ENABLE_DEMO_LOGIN !== 'false';
+const DEMO_PASSWORD = import.meta.env.VITE_DEMO_PASSWORD || '';
+
 export default function LoginPage() {
   const { saveSession } = useAuth();
   const navigate = useNavigate();
@@ -35,8 +38,9 @@ export default function LoginPage() {
   };
 
   const fillDemo = (demoEmail) => {
+    if (!SHOW_DEMO_LOGIN) return;
     setEmail(demoEmail);
-    setPassword('HemoDemo@2026');
+    setPassword(DEMO_PASSWORD);
   };
 
   return (
@@ -64,7 +68,7 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@hemoconnect.demo"
+                placeholder="name@hospital.org"
                 className="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
               />
             </div>
@@ -94,33 +98,35 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {/* Quick Demo Prefill Buttons */}
-        <div className="mt-6 pt-5 border-t border-slate-200">
-          <p className="text-xs font-semibold text-slate-500 mb-2">Synthetic Demo Quick-Fill (Password: HemoDemo@2026)</p>
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => fillDemo('aarav.donor@hemoconnect.demo')}
-              className="text-xs py-1.5 px-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium"
-            >
-              Donor Demo
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo('hospital.sahyadri@hemoconnect.demo')}
-              className="text-xs py-1.5 px-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium"
-            >
-              Hospital Demo
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo('admin@hemoconnect.demo')}
-              className="text-xs py-1.5 px-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium"
-            >
-              Admin Demo
-            </button>
+        {/* Quick Demo Prefill Buttons (Local development only; stripped from production builds) */}
+        {SHOW_DEMO_LOGIN && (
+          <div className="mt-6 pt-5 border-t border-slate-200">
+            <p className="text-xs font-semibold text-slate-500 mb-2">Local Dev Demo Quick-Fill</p>
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => fillDemo('aarav.donor@hemoconnect.demo')}
+                className="text-xs py-1.5 px-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium"
+              >
+                Donor Demo
+              </button>
+              <button
+                type="button"
+                onClick={() => fillDemo('hospital.sahyadri@hemoconnect.demo')}
+                className="text-xs py-1.5 px-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium"
+              >
+                Hospital Demo
+              </button>
+              <button
+                type="button"
+                onClick={() => fillDemo('admin@hemoconnect.demo')}
+                className="text-xs py-1.5 px-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium"
+              >
+                Admin Demo
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="mt-5 text-center text-xs text-slate-600 space-x-3">
           <Link to="/register/donor" className="text-red-600 font-semibold hover:underline">Register as Donor</Link>

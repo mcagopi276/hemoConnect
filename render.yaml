@@ -1,0 +1,43 @@
+# Optional Render Blueprint for HemoConnect Backend (Free Tier Docker Service)
+# Do NOT put real secrets in this file. Set secret values in the Render Dashboard.
+services:
+  - type: web
+    name: hemoconnect-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRATION_MS
+        value: "86400000"
+      - key: APP_CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: APP_SEED_DEMO_DATA
+        value: "false"
+      - key: APP_MAIL_ENABLED
+        value: "false"
+      - key: APP_LLM_ENABLED
+        value: "false"
+      - key: APP_DEFAULT_DONATION_GAP_DAYS
+        value: "90"
+      - key: APP_BOOTSTRAP_ADMIN_ENABLED
+        value: "false"
+      - key: APP_BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: APP_BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: APP_BOOTSTRAP_ADMIN_PHONE
+        sync: false
+      - key: APP_BOOTSTRAP_ADMIN_NAME
+        value: "HemoConnect System Admin"

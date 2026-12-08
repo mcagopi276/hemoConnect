@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /register/donor
+Allow: /register/hospital
+Allow: /verify-certificate
+
+# Keep private portals, personal donor views, and API paths out of search indexes
+Disallow: /donor/
+Disallow: /hospital/
+Disallow: /admin/
+Disallow: /chatbot
+Disallow: /api/
+Disallow: /ws/
+
+Sitemap: https://hemoconnect.pages.dev/sitemap.xml

@@ -6,6 +6,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { WebSocketProvider } from './context/WebSocketContext';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
+import { RouteSeoManager } from './components/common/RouteSeoManager';
 
 import LandingPage from './pages/public/LandingPage';
 import LoginPage from './pages/public/LoginPage';
@@ -45,6 +46,7 @@ function withShell(roles, element) {
 export default function App() {
   return (
     <BrowserRouter>
+      <RouteSeoManager />
       <LanguageProvider>
         <AuthProvider>
           <WebSocketProvider>

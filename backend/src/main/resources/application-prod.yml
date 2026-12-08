@@ -1,6 +1,15 @@
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
 spring:
   jpa:
     show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
 
 app:
   seed:
@@ -8,5 +17,7 @@ app:
 
 logging:
   level:
+    root: INFO
     com.hemoconnect: INFO
     org.springframework.security: WARN
+    org.hibernate.SQL: WARN

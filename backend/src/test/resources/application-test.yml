@@ -17,5 +17,5 @@ app:
   mail:
     enabled: false
   jwt:
-   secret: ${JWT_SECRET:TEST_ONLY_HEMOCONNECT_SECRET_KEY_2026}
+    secret: ${JWT_SECRET:TEST_ONLY_HEMOCONNECT_SECRET_KEY_2026}
     expiration-ms: 3600000

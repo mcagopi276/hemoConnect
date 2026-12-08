@@ -12,6 +12,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.util.List;
 
@@ -47,6 +48,10 @@ public class DemoDataInitializer implements CommandLineRunner {
         }
 
         String rawPassword = appProperties.getSeed().getDemoPassword();
+        if (!StringUtils.hasText(rawPassword)) {
+            log.warn("Demo seeding is enabled, but APP_DEMO_DEFAULT_PASSWORD is not set; skipping demo password initialization.");
+            return;
+        }
         List<User> users = userRepository.findAll();
 
         if (users.isEmpty()) {

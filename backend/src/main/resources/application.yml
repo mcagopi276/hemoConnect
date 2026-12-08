@@ -79,6 +79,12 @@ app:
   seed:
     enabled: ${APP_SEED_DEMO_DATA:true}
     demo-password: ${APP_DEMO_DEFAULT_PASSWORD:}
+  bootstrap-admin:
+    enabled: ${APP_BOOTSTRAP_ADMIN_ENABLED:false}
+    email: ${APP_BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${APP_BOOTSTRAP_ADMIN_PASSWORD:}
+    full-name: ${APP_BOOTSTRAP_ADMIN_NAME:HemoConnect System Admin}
+    phone: ${APP_BOOTSTRAP_ADMIN_PHONE:}
   ai:
     llm-enabled: ${APP_LLM_ENABLED:false}
     llm-api-url: ${APP_LLM_API_URL:}
