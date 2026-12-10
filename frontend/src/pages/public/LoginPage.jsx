@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { HeartPulse, Lock, Mail } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { wakeBackendIfConfigured } from '../../api/axiosClient';
 import { authApi } from '../../api/endpoints';
 import { useAuth } from '../../context/AuthContext';
 import { ErrorBanner } from '../../components/common/UiComponents';
@@ -17,6 +18,10 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    wakeBackendIfConfigured();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

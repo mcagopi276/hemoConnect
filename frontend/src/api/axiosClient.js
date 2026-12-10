@@ -29,4 +29,12 @@ axiosClient.interceptors.response.use(
   }
 );
 
+export function wakeBackendIfConfigured() {
+  if (!import.meta.env.PROD || !import.meta.env.VITE_API_BASE_URL || typeof fetch !== 'function') {
+    return;
+  }
+  const healthUrl = `${import.meta.env.VITE_API_BASE_URL.replace(/\/api\/?$/, '')}/actuator/health`;
+  fetch(healthUrl, { method: 'GET', mode: 'cors' }).catch(() => {});
+}
+
 export default axiosClient;

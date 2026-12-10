@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import { wakeBackendIfConfigured } from '../../api/axiosClient';
 import { authApi } from '../../api/endpoints';
 import { useAuth } from '../../context/AuthContext';
 import { ErrorBanner, SafetyDisclaimerBanner } from '../../components/common/UiComponents';
@@ -45,6 +46,9 @@ export default function DonorRegisterPage() {
   });
 
   const todayIso = useMemo(() => new Date().toISOString().split('T')[0], []);
+  useEffect(() => {
+    wakeBackendIfConfigured();
+  }, []);
   const availableCities = useMemo(() => getCitiesForState(form.state), [form.state]);
   const cityNames = useMemo(() => availableCities.map((c) => c.name), [availableCities]);
 
