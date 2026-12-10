@@ -99,7 +99,7 @@ public class AuthService {
         profile.setDateOfBirth(req.getDateOfBirth());
         profile.setGender(req.getGender());
         profile.setWeightKg(req.getWeightKg());
-        profile.setAddressLine(req.getAddressLine());
+        profile.setAddressLine(req.getAddressLine() != null ? req.getAddressLine().trim() : null);
         profile.setCity(req.getCity().trim());
         profile.setState(req.getState().trim());
         profile.setPostalCode(req.getPostalCode().trim());

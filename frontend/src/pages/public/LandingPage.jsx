@@ -22,29 +22,22 @@ import {
 import { useLanguage } from '../../context/LanguageContext';
 
 /**
- * Visually verified, royalty-free Unsplash & Pexels healthcare photographs.
- * Landscape slots use 3:2/16:10 photography; portrait slots use 2:3/4:5 photography
- * with object-top framing so faces, heads, and upper bodies are never cropped.
+ * Local authentic Indian healthcare photography (in /public/images/) paired with
+ * verified hospital facility/equipment photography.
+ * Landscape slots use 3:2/16:9 framing; portrait slots use 3:4/4:5 framing
+ * with object-top so faces, heads, and upper bodies are never cropped.
  */
 const PHOTOS = {
   hospitalBuildingHero:
     'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1600&q=85',
-  clinicalTeamRoom:
-    'https://images.pexels.com/photos/8460371/pexels-photo-8460371.jpeg?auto=compress&cs=tinysrgb&w=1400',
-  nurseBlueScrubsPortrait:
-    'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=900&q=85',
-  clinicianBlueScrubsPortrait:
-    'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=900&q=85',
-  hospitalDoctorPortrait:
-    'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=900&q=85',
-  maleDoctorWhiteCoat:
-    'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=1200&q=85',
-  femaleDoctorWhiteCoat:
-    'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1200&q=85',
-  donationChairNurse:
-    'https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1400&q=85',
-  nurseCollectingBlood:
-    'https://images.pexels.com/photos/6285344/pexels-photo-6285344.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  clinicalTeamRoom: '/images/clinical-team-indian.jpg',
+  nurseBlueScrubsPortrait: '/images/indian-female-nurse-portrait.jpg',
+  clinicianBlueScrubsPortrait: '/images/indian-male-nurse-portrait.jpg',
+  hospitalDoctorPortrait: '/images/indian-doctor-hospital-portrait.jpg',
+  maleDoctorWhiteCoat: '/images/indian-male-doctor-coat.jpg',
+  femaleDoctorWhiteCoat: '/images/indian-female-doctor-coat.jpg',
+  donationChairNurse: '/images/indian-nurse-assisting-donor.jpg',
+  nurseCollectingBlood: '/images/indian-nurse-collecting-blood.jpg',
   donorOnMedicalBed:
     'https://images.pexels.com/photos/12820057/pexels-photo-12820057.jpeg?auto=compress&cs=tinysrgb&w=1200',
   bloodBankReception:
@@ -311,7 +304,7 @@ export default function LandingPage() {
                 <div className="hc-photo-frame aspect-[3/2] overflow-hidden bg-slate-800">
                   <img
                     src={PHOTOS.clinicalTeamRoom}
-                    alt="Doctors wearing white coats with stethoscopes and smiling nurses in medical uniforms inside a hospital room"
+                    alt="Indian doctors wearing white coats with stethoscopes and smiling Indian nurses in blue uniforms inside a hospital"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -356,7 +349,7 @@ export default function LandingPage() {
               <div className="hc-photo-frame aspect-[4/5] overflow-hidden bg-slate-200">
                 <img
                   src={PHOTOS.nurseBlueScrubsPortrait}
-                  alt="Smiling female nurse wearing a clean blue medical uniform with neat hair and confident posture"
+                  alt="Smiling Indian female nurse wearing a clean blue hospital uniform with a stethoscope"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -377,7 +370,7 @@ export default function LandingPage() {
               <div className="hc-photo-frame aspect-[4/5] overflow-hidden bg-slate-200">
                 <img
                   src={PHOTOS.clinicianBlueScrubsPortrait}
-                  alt="Friendly clinician in blue medical uniform wearing a stethoscope with a natural smile"
+                  alt="Friendly Indian male nurse in a clean blue hospital uniform wearing a stethoscope with a natural smile"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -398,7 +391,7 @@ export default function LandingPage() {
               <div className="hc-photo-frame aspect-[4/5] overflow-hidden bg-slate-200">
                 <img
                   src={PHOTOS.hospitalDoctorPortrait}
-                  alt="Doctor in crisp white coat and stethoscope outside a hospital medical facility"
+                  alt="Indian doctor in a crisp white coat and stethoscope outside a modern hospital facility"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -422,7 +415,7 @@ export default function LandingPage() {
               <div className="sm:col-span-6 hc-photo-frame aspect-[3/2] sm:aspect-auto sm:min-h-[240px] overflow-hidden bg-slate-100">
                 <img
                   src={PHOTOS.maleDoctorWhiteCoat}
-                  alt="Male physician in white medical coat with stethoscope"
+                  alt="Indian male physician in a crisp white medical coat with stethoscope"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -444,7 +437,7 @@ export default function LandingPage() {
               <div className="sm:col-span-6 hc-photo-frame aspect-[3/2] sm:aspect-auto sm:min-h-[240px] overflow-hidden bg-slate-100">
                 <img
                   src={PHOTOS.femaleDoctorWhiteCoat}
-                  alt="Smiling female doctor wearing a crisp white medical coat"
+                  alt="Smiling Indian female doctor wearing a crisp white medical coat with stethoscope"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -491,8 +484,8 @@ export default function LandingPage() {
               <div className="hc-photo-frame aspect-[3/2] overflow-hidden bg-slate-200">
                 <img
                   src={PHOTOS.donationChairNurse}
-                  alt="Medical nurse carefully assisting a blood donor seated in a clinical donation chair"
-                  className="w-full h-full object-cover object-center"
+                  alt="Indian female nurse carefully assisting an Indian blood donor seated in a clinical donation chair"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
@@ -524,8 +517,8 @@ export default function LandingPage() {
               <div className="hc-photo-frame aspect-[3/2] overflow-hidden bg-slate-200">
                 <img
                   src={PHOTOS.nurseCollectingBlood}
-                  alt="Nurse wearing sterile blue medical gloves carefully collecting blood from a donor arm"
-                  className="w-full h-full object-cover object-center"
+                  alt="Indian male nurse wearing clean scrubs and sterile blue medical gloves preparing blood donation equipment"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
               <div className="p-6 flex-1 space-y-2">

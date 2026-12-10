@@ -31,6 +31,7 @@ const mockAuthState = vi.hoisted(() => ({
   isDonor: false,
   isHospital: false,
   isAdmin: true,
+  saveSession: vi.fn(),
   loginWithSession: vi.fn(),
 }));
 
@@ -440,5 +441,90 @@ describe('HemoConnect Frontend UI & Formatters', () => {
     cleanup();
     render(<MemoryRouter><LanguageProvider><LandingPage /></LanguageProvider></MemoryRouter>);
     expect(screen.getByText('Real-Time Emergency Alerts')).toBeTruthy();
+    const imgSrcs = Array.from(document.querySelectorAll('img')).map((img) => img.getAttribute('src'));
+    expect(imgSrcs).toEqual(
+      expect.arrayContaining([
+        '/images/clinical-team-indian.jpg',
+        '/images/indian-female-nurse-portrait.jpg',
+        '/images/indian-male-nurse-portrait.jpg',
+        '/images/indian-doctor-hospital-portrait.jpg',
+        '/images/indian-male-doctor-coat.jpg',
+        '/images/indian-female-doctor-coat.jpg',
+        '/images/indian-nurse-assisting-donor.jpg',
+        '/images/indian-nurse-collecting-blood.jpg',
+      ])
+    );
+  });
+
+  it('renders DonorRegisterPage with blank State/City, searchable cascading dropdowns, validation, and backend error handling', async () => {
+    render(<MemoryRouter><LanguageProvider><DonorRegisterPage /></LanguageProvider></MemoryRouter>);
+
+    const stateTrigger = screen.getByRole('button', { name: 'State' });
+    const cityTrigger = screen.getByRole('button', { name: 'City' });
+
+    // 1. Initially blank: Select State and Select City (no default Pune)
+    expect(stateTrigger.textContent).toContain('Select State');
+    expect(cityTrigger.textContent).toContain('Select City');
+    expect(cityTrigger.disabled).toBe(true);
+
+    // Fill basic valid fields first, submit without State/City -> shows clear validation error
+    fireEvent.change(screen.getByLabelText('Full Name'), { target: { value: 'Aarav Test' } });
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'aarav.test@example.com' } });
+    fireEvent.change(screen.getByLabelText('Password (min 8 chars)'), { target: { value: 'TestPass@123' } });
+    fireEvent.change(screen.getByLabelText('Phone (+91...)'), { target: { value: '+919876543210' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create Donor Account' }));
+    expect(screen.getByText('Please select a State.')).toBeTruthy();
+    expect(mockApi.registerDonor).not.toHaveBeenCalled();
+
+    // 2. Search and select Maharashtra
+    fireEvent.click(stateTrigger);
+    fireEvent.change(screen.getByLabelText('Search state...'), { target: { value: 'Maha' } });
+    fireEvent.click(screen.getByRole('option', { name: 'Maharashtra' }));
+    expect(stateTrigger.textContent).toContain('Maharashtra');
+    expect(cityTrigger.disabled).toBe(false);
+
+    // 3. Search and select Mumbai from Maharashtra cities
+    fireEvent.click(cityTrigger);
+    fireEvent.change(screen.getByLabelText('Search city...'), { target: { value: 'Mum' } });
+    expect(screen.queryByRole('option', { name: 'Bengaluru' })).toBeNull();
+    fireEvent.click(screen.getByRole('option', { name: 'Mumbai' }));
+    expect(cityTrigger.textContent).toContain('Mumbai');
+
+    // 4. Changing State clears previously selected City
+    fireEvent.click(stateTrigger);
+    fireEvent.change(screen.getByLabelText('Search state...'), { target: { value: 'Karn' } });
+    fireEvent.click(screen.getByRole('option', { name: 'Karnataka' }));
+    expect(cityTrigger.textContent).toContain('Select City');
+
+    // Switch back to Maharashtra and select Nagpur
+    fireEvent.click(stateTrigger);
+    fireEvent.change(screen.getByLabelText('Search state...'), { target: { value: 'Maha' } });
+    fireEvent.click(screen.getByRole('option', { name: 'Maharashtra' }));
+    fireEvent.click(cityTrigger);
+    fireEvent.change(screen.getByLabelText('Search city...'), { target: { value: 'Nag' } });
+    fireEvent.click(screen.getByRole('option', { name: 'Nagpur' }));
+
+    fireEvent.change(screen.getByLabelText('Postal Code'), { target: { value: '440001' } });
+
+    // 5. Backend failure displays clear error and does not saveSession
+    mockApi.registerDonor.mockRejectedValueOnce({ code: 'ECONNABORTED' });
+    fireEvent.click(screen.getByRole('button', { name: 'Create Donor Account' }));
+    await waitFor(() => expect(screen.getByText(/Request timed out/)).toBeTruthy());
+    expect(mockAuthState.saveSession).not.toHaveBeenCalled();
+
+    // 6. Successful backend confirmation saves session
+    mockApi.registerDonor.mockResolvedValueOnce({
+      data: { accessToken: 'jwt-token-123', userId: 99, role: 'DONOR', email: 'aarav.test@example.com' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Create Donor Account' }));
+    await waitFor(() => expect(mockAuthState.saveSession).toHaveBeenCalledTimes(1));
+    expect(mockApi.registerDonor).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        state: 'Maharashtra',
+        city: 'Nagpur',
+        postalCode: '440001',
+        phone: '+919876543210',
+      })
+    );
   });
 });

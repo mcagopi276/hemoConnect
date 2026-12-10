@@ -148,6 +148,16 @@ if not exist "%RUNTIME_DIR%" (
     goto :failed
 )
 
+if not defined JWT_SECRET (
+    set "HC_JWT_FILE=%RUNTIME_DIR%\dev-jwt.secret"
+    for /f "usebackq delims=" %%S in (`powershell -NoProfile -Command "$f=$env:HC_JWT_FILE; if (!(Test-Path -LiteralPath $f) -or [string]::IsNullOrWhiteSpace((Get-Content -LiteralPath $f -Raw))) { $b=New-Object byte[] 32; [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b) | Set-Content -LiteralPath $f -NoNewline }; Get-Content -LiteralPath $f -Raw"`) do set "JWT_SECRET=%%S"
+    set "HC_JWT_FILE="
+)
+if not defined JWT_SECRET (
+    echo ERROR: Could not initialize local development JWT_SECRET.
+    goto :failed
+)
+
 rem Do not duplicate a service already started by this launcher, even if it is still booting.
 set "HC_PIDFILE=%RUNTIME_DIR%\backend.pid"
 set "HC_RUNNER=%BACKEND_RUNNER%"

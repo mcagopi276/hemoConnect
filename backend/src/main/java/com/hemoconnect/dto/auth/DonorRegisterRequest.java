@@ -67,6 +67,7 @@ public class DonorRegisterRequest {
     @DecimalMin("-180.0") @DecimalMax("180.0")
     private BigDecimal longitude;
 
+    @PastOrPresent(message = "Last donation date cannot be in the future")
     private LocalDate lastDonationDate;
 
     public String getFullName() { return fullName; }

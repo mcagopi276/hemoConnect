@@ -27,8 +27,27 @@ export function getCountdownText(deadlineStr) {
 }
 
 export function extractApiError(err, fallback = 'Something went wrong') {
-  const data = err?.response?.data;
-  if (!data) return fallback;
+  if (!err) return fallback;
+  if (err.code === 'ECONNABORTED') {
+    return 'Request timed out while waiting for the server. If the server is waking up, please wait a moment and try again.';
+  }
+  const response = err.response;
+  if (!response) {
+    return err.message
+      ? `Unable to reach the server (${err.message}). Please check your connection or backend status.`
+      : fallback;
+  }
+  const data = response.data;
+  if (typeof data === 'string') {
+    const trimmed = data.trim();
+    if (!trimmed || trimmed.startsWith('<')) {
+      return `Server returned HTTP ${response.status} ${response.statusText || ''}`.trim();
+    }
+    return trimmed;
+  }
+  if (!data || typeof data !== 'object') {
+    return `Server returned HTTP ${response.status} ${response.statusText || ''}`.trim() || fallback;
+  }
   if (data.fieldErrors && Object.keys(data.fieldErrors).length > 0) {
     return Object.entries(data.fieldErrors)
       .map(([k, v]) => `${k}: ${v}`)
